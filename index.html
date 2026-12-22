@@ -18,7 +18,6 @@
     align-items: center;
     justify-content: center;
   }
-  /* Fond vidéo ou gif */
   #bg {
     position: fixed; inset: 0;
     width: 100%; height: 100%;
@@ -61,11 +60,14 @@
     font-family: 'Orbitron', 'Segoe UI', sans-serif;
     font-size: 1.8rem;
     letter-spacing: 2px;
+  }
+  .title {
+    display: inline-block;
     background: linear-gradient(90deg, #00e5ff, #2f6bff, #b14dff);
     -webkit-background-clip: text;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
-    filter: drop-shadow(0 0 8px rgba(47, 107, 255, 0.8));
   }
   .heart { color: #2f9bff; font-size: 1.2rem; text-shadow: 0 0 10px #2f9bff; }
   .bio { color: #8fa6e8; margin: 6px 0 24px; }
@@ -95,18 +97,16 @@
 </head>
 <body>
 
-<!-- FOND : ton image avatar.png. Pour un gif plus tard, remplace avatar.png par fond.gif -->
 <img id="bg" src="avatar.png" alt="">
 <div class="overlay"></div>
 
-<!-- MUSIQUE : mets ton fichier dans le dossier sous le nom musique.mp3 -->
 <audio id="music" src="musique.mp3" loop></audio>
 
 <div id="enter">click to enter...</div>
 
 <div class="card">
   <img class="avatar" src="avatar.png" alt="studio_world">
-  <h1><span class="heart">♡</span> 《studio_world》 <span class="heart">♡</span></h1>
+  <h1><span class="heart">♡</span> <span class="title">《studio_world》</span> <span class="heart">♡</span></h1>
   <p class="bio">STW link</p>
 
   <a class="link" href="https://www.twitch.tv/studio_wordl" target="_blank" rel="noopener">Twitch</a>
@@ -139,4 +139,4 @@
 </script>
 
 </body>
-</html
+</html>
