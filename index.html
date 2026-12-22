@@ -229,6 +229,38 @@
     color: #e8eeff; font-size: 1.2rem; cursor: pointer;
     box-shadow: 0 0 12px #2f6bff;
   }
+  /* Panneaux flottants sur les cotes, en verre flou */
+  .side {
+    position: fixed; top: 50%;
+    width: 190px;
+    padding: 20px 16px;
+    text-align: center;
+    text-decoration: none;
+    color: #e8eeff;
+    background: rgba(10, 16, 48, 0.28);
+    border: 1px solid rgba(106, 160, 255, 0.45);
+    border-radius: 16px;
+    box-shadow: 0 0 24px rgba(47, 107, 255, 0.3);
+    backdrop-filter: blur(5px);
+    letter-spacing: 1px;
+    transition: box-shadow 0.3s, border-color 0.3s;
+  }
+  .side small { display: block; margin-top: 6px; color: #8fa6e8; font-size: 0.8rem; }
+  .side strong { font-weight: 400; font-size: 1.15rem; }
+  .side:hover { border-color: #b14dff; box-shadow: 0 0 34px rgba(177, 77, 255, 0.6); }
+  .side.left  { left: 4%;  animation: floatL 6s ease-in-out infinite; }
+  .side.right { right: 4%; animation: floatR 7s ease-in-out infinite; }
+  @keyframes floatL {
+    0%, 100% { transform: translateY(-50%) rotate(-2deg); }
+    50%      { transform: translateY(calc(-50% - 14px)) rotate(2deg); }
+  }
+  @keyframes floatR {
+    0%, 100% { transform: translateY(-50%) rotate(2deg); }
+    50%      { transform: translateY(calc(-50% - 14px)) rotate(-2deg); }
+  }
+  @media (max-width: 900px) {
+    .side { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; }
     .link { opacity: 1; }
@@ -245,6 +277,15 @@
 <audio id="music" src="musique.mp3" loop></audio>
 
 <div id="enter">click to enter...</div>
+
+<a class="side left" href="https://www.twitch.tv/studio_wordl" target="_blank" rel="noopener">
+  <strong>Suis-moi sur Twitch</strong>
+  <small>studio_wordl</small>
+</a>
+<a class="side right" href="https://discord.gg/FRVWPtU2Dq" target="_blank" rel="noopener">
+  <strong>Rejoins le Discord</strong>
+  <small>viens discuter avec nous</small>
+</a>
 
 <div class="card">
   <div class="avatar-wrap">
