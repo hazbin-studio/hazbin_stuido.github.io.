@@ -20,17 +20,32 @@
     overflow: hidden;
   }
   #bg {
-    position: fixed; inset: 0;
-    width: 100%; height: 100%;
+    position: fixed; inset: -20px;
+    width: calc(100% + 40px); height: calc(100% + 40px);
     object-fit: cover;
-    z-index: -3;
+    z-index: -4;
+    animation: bgMove 18s ease-in-out infinite alternate;
+  }
+  @keyframes bgMove {
+    from { transform: scale(1.03) translate(-8px, -5px); }
+    to   { transform: scale(1.08) translate(8px, 5px); }
   }
   .overlay {
     position: fixed; inset: 0;
-    background: rgba(0, 0, 10, 0.55);
-    z-index: -2;
+    background: radial-gradient(circle at center, rgba(0,0,10,0.35), rgba(0,0,10,0.75));
+    z-index: -3;
   }
-  /* Particules bleues qui flottent */
+  /* Lignes de scan qui descendent */
+  .scan {
+    position: fixed; left: 0; right: 0; top: -20%;
+    height: 20%;
+    background: linear-gradient(to bottom, transparent, rgba(47,107,255,0.10), transparent);
+    z-index: -2;
+    pointer-events: none;
+    animation: scan 6s linear infinite;
+  }
+  @keyframes scan { to { top: 120%; } }
+  /* Particules bleues et violettes */
   #particles {
     position: fixed; inset: 0;
     z-index: -1;
@@ -40,16 +55,18 @@
     position: absolute;
     bottom: -20px;
     border-radius: 50%;
-    background: #2f9bff;
-    box-shadow: 0 0 10px #2f9bff, 0 0 20px #2f6bff;
     opacity: 0;
     animation: floatUp linear infinite;
   }
+  .dot.blue   { background: #2f9bff; box-shadow: 0 0 12px #2f9bff, 0 0 26px #2f6bff; }
+  .dot.violet { background: #b14dff; box-shadow: 0 0 12px #b14dff, 0 0 26px #7a2dff; }
+  .dot.cyan   { background: #00e5ff; box-shadow: 0 0 12px #00e5ff, 0 0 26px #00a8ff; }
   @keyframes floatUp {
-    0%   { transform: translateY(0) translateX(0); opacity: 0; }
-    10%  { opacity: 0.8; }
-    90%  { opacity: 0.6; }
-    100% { transform: translateY(-110vh) translateX(40px); opacity: 0; }
+    0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    10%  { opacity: 0.95; }
+    50%  { transform: translateY(-55vh) translateX(-30px) scale(1.3); }
+    90%  { opacity: 0.7; }
+    100% { transform: translateY(-110vh) translateX(40px) scale(0.8); opacity: 0; }
   }
   #enter {
     position: fixed; inset: 0;
@@ -63,40 +80,78 @@
   }
   @keyframes blink { 50% { opacity: 0.55; } }
   #enter.hide { opacity: 0; pointer-events: none; animation: none; }
+  /* Carte avec bordure lumineuse qui tourne */
   .card {
+    position: relative;
     width: 92%; max-width: 420px;
     padding: 32px 24px;
     text-align: center;
-    background: rgba(10, 16, 48, 0.55);
-    border: 1px solid #1d3fbf;
+    background: rgba(10, 16, 48, 0.6);
     border-radius: 18px;
-    box-shadow: 0 0 30px rgba(47, 107, 255, 0.35);
-    backdrop-filter: blur(6px);
-    animation: cardIn 0.9s ease-out both;
+    box-shadow: 0 0 40px rgba(47, 107, 255, 0.45);
+    backdrop-filter: blur(8px);
+    animation: cardIn 0.9s ease-out both, cardFloat 6s ease-in-out 1s infinite;
   }
+  .card::before {
+    content: '';
+    position: absolute; inset: -2px;
+    border-radius: 20px;
+    padding: 2px;
+    background: conic-gradient(from var(--angle, 0deg), #00e5ff, #2f6bff, #b14dff, #2f6bff, #00e5ff);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spin 5s linear infinite;
+    pointer-events: none;
+  }
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+  @keyframes spin { to { --angle: 360deg; } }
   @keyframes cardIn {
-    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
-  /* Halo qui pulse autour de l'avatar */
-  .avatar {
-    width: 110px; height: 110px; border-radius: 50%;
-    border: 2px solid #2f6bff;
-    object-fit: cover; margin-bottom: 14px;
-    background: #0a1030;
-    animation: pulse 2.6s ease-in-out infinite;
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  /* Avatar avec anneau qui tourne et halo qui pulse */
+  .avatar-wrap {
+    position: relative;
+    width: 124px; height: 124px;
+    margin: 0 auto 16px;
+  }
+  .avatar-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from var(--angle, 0deg), #00e5ff, #2f6bff, #b14dff, transparent 60%, #00e5ff);
+    animation: spin 3s linear infinite, pulse 2.6s ease-in-out infinite;
   }
   @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 14px #2f6bff, 0 0 28px rgba(47, 107, 255, 0.4); }
-    50%      { box-shadow: 0 0 26px #2f9bff, 0 0 52px rgba(177, 77, 255, 0.55); }
+    0%, 100% { filter: drop-shadow(0 0 8px #2f6bff); }
+    50%      { filter: drop-shadow(0 0 22px #b14dff); }
   }
+  .avatar {
+    position: absolute; inset: 5px;
+    width: calc(100% - 10px); height: calc(100% - 10px);
+    border-radius: 50%;
+    object-fit: cover;
+    background: #0a1030;
+    border: 3px solid #05060f;
+    transition: transform 0.4s;
+  }
+  .avatar-wrap:hover .avatar { transform: scale(1.08) rotate(4deg); }
   h1 {
     font-family: 'Righteous', 'Segoe UI', sans-serif;
     font-weight: 400;
     font-size: 1.8rem;
     letter-spacing: 2px;
   }
-  /* Titre en degrade avec brillance qui passe */
+  /* Titre en degrade qui defile avec glitch leger */
   .title {
     display: inline-block;
     background: linear-gradient(90deg, #00e5ff, #2f6bff, #b14dff, #2f6bff, #00e5ff);
@@ -105,22 +160,26 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    animation: shine 4s linear infinite;
+    animation: shine 3s linear infinite, glitch 5s steps(1) infinite;
   }
-  @keyframes shine {
-    to { background-position: 200% center; }
+  @keyframes shine { to { background-position: 200% center; } }
+  @keyframes glitch {
+    0%, 92%, 100% { transform: translate(0); }
+    93% { transform: translate(-3px, 1px) skewX(-6deg); }
+    95% { transform: translate(3px, -1px) skewX(6deg); }
+    97% { transform: translate(-2px, 0); }
   }
   .heart {
     display: inline-block;
     color: #2f9bff; font-size: 1.2rem;
-    text-shadow: 0 0 10px #2f9bff;
-    animation: beat 1.8s ease-in-out infinite;
+    text-shadow: 0 0 10px #2f9bff, 0 0 20px #2f6bff;
+    animation: beat 1.4s ease-in-out infinite;
   }
   @keyframes beat {
     0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.25); }
+    50%      { transform: scale(1.4); }
   }
-  .bio { color: #8fa6e8; margin: 6px 0 24px; }
+  .bio { color: #8fa6e8; margin: 6px 0 24px; letter-spacing: 2px; }
   .link {
     display: block;
     margin: 10px 0; padding: 13px;
@@ -132,14 +191,25 @@
     border-radius: 10px;
     position: relative;
     overflow: hidden;
-    transition: all 0.2s;
+    transition: all 0.25s;
+    opacity: 0;
+    animation: slideIn 0.6s ease-out forwards;
   }
-  /* Reflet qui traverse le bouton au survol */
+  .link:nth-of-type(1) { animation-delay: 0.5s; }
+  .link:nth-of-type(2) { animation-delay: 0.65s; }
+  .link:nth-of-type(3) { animation-delay: 0.8s; }
+  .link:nth-of-type(4) { animation-delay: 0.95s; }
+  .link:nth-of-type(5) { animation-delay: 1.1s; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  /* Reflet qui traverse le bouton */
   .link::after {
     content: '';
     position: absolute; top: 0; left: -80%;
     width: 50%; height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
     transform: skewX(-20deg);
   }
   .link:hover::after {
@@ -147,9 +217,11 @@
     transition: left 0.6s ease;
   }
   .link:hover {
-    background: #1d3fbf;
-    box-shadow: 0 0 16px #2f6bff;
-    transform: translateY(-2px);
+    background: linear-gradient(90deg, #1d3fbf, #5b2fd6);
+    border-color: #6aa0ff;
+    box-shadow: 0 0 22px #2f6bff, 0 0 40px rgba(177, 77, 255, 0.5);
+    transform: translateY(-3px) scale(1.03);
+    letter-spacing: 2px;
   }
   .tag { margin-top: 18px; color: #8fa6e8; font-size: 0.9rem; letter-spacing: 1px; }
   #mute {
@@ -161,6 +233,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; }
+    .link { opacity: 1; }
   }
 </style>
 </head>
@@ -168,6 +241,7 @@
 
 <img id="bg" src="avatar.png" alt="">
 <div class="overlay"></div>
+<div class="scan"></div>
 <div id="particles"></div>
 
 <audio id="music" src="musique.mp3" loop></audio>
@@ -175,7 +249,9 @@
 <div id="enter">click to enter...</div>
 
 <div class="card">
-  <img class="avatar" src="avatar.png" alt="studio_world">
+  <div class="avatar-wrap">
+    <img class="avatar" src="rond.png" alt="studio_world">
+  </div>
   <h1><span class="heart">♡</span> <span class="title">《studio_world》</span> <span class="heart">♡</span></h1>
   <p class="bio">STW link</p>
 
@@ -207,19 +283,29 @@
     mute.textContent = music.muted ? '🔇' : '🔊';
   });
 
-  // Particules : on cree 25 petits points avec taille, position et vitesse au hasard
+  // Particules : 45 points bleus, violets et cyan, taille et vitesse au hasard
   var box = document.getElementById('particles');
-  for (var i = 0; i < 25; i++) {
+  var colors = ['blue', 'violet', 'cyan'];
+  for (var i = 0; i < 45; i++) {
     var d = document.createElement('div');
-    d.className = 'dot';
-    var size = 3 + Math.random() * 5;
+    d.className = 'dot ' + colors[Math.floor(Math.random() * colors.length)];
+    var size = 3 + Math.random() * 8;
     d.style.width = size + 'px';
     d.style.height = size + 'px';
     d.style.left = Math.random() * 100 + '%';
-    d.style.animationDuration = (8 + Math.random() * 10) + 's';
+    d.style.animationDuration = (7 + Math.random() * 10) + 's';
     d.style.animationDelay = (-Math.random() * 15) + 's';
     box.appendChild(d);
   }
+
+  // La carte penche legerement vers la souris
+  var card = document.querySelector('.card');
+  document.addEventListener('mousemove', function (e) {
+    var x = (e.clientX / window.innerWidth - 0.5) * 6;
+    var y = (e.clientY / window.innerHeight - 0.5) * -6;
+    card.style.rotate = '';
+    card.style.transform = 'perspective(800px) rotateY(' + x + 'deg) rotateX(' + y + 'deg)';
+  });
 </script>
 
 </body>
