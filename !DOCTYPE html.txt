@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>studio_world</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: #05060f;
+    color: #e8eeff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Fond vidéo ou gif */
+  #bg {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 10, 0.55);
+    z-index: -1;
+  }
+  #enter {
+    position: fixed; inset: 0;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 10;
+    color: #2f6bff; font-size: 1.3rem; letter-spacing: 3px;
+    text-shadow: 0 0 12px #2f6bff;
+    transition: opacity 0.6s;
+  }
+  #enter.hide { opacity: 0; pointer-events: none; }
+  .card {
+    width: 92%; max-width: 420px;
+    padding: 32px 24px;
+    text-align: center;
+    background: rgba(10, 16, 48, 0.55);
+    border: 1px solid #1d3fbf;
+    border-radius: 18px;
+    box-shadow: 0 0 30px rgba(47, 107, 255, 0.35);
+    backdrop-filter: blur(6px);
+  }
+  .avatar {
+    width: 110px; height: 110px; border-radius: 50%;
+    border: 2px solid #2f6bff;
+    box-shadow: 0 0 18px #2f6bff;
+    object-fit: cover; margin-bottom: 14px;
+    background: #0a1030;
+  }
+  h1 { font-size: 1.7rem; text-shadow: 0 0 10px #2f6bff; }
+  .bio { color: #8fa6e8; margin: 6px 0 24px; }
+  .link {
+    display: block;
+    margin: 10px 0; padding: 13px;
+    color: #e8eeff; text-decoration: none;
+    background: rgba(5, 10, 40, 0.8);
+    border: 1px solid #1d3fbf;
+    border-radius: 10px;
+    transition: all 0.2s;
+  }
+  .link:hover {
+    background: #1d3fbf;
+    box-shadow: 0 0 16px #2f6bff;
+    transform: translateY(-2px);
+  }
+  .tag { margin-top: 18px; color: #8fa6e8; font-size: 0.9rem; }
+  #mute {
+    position: fixed; bottom: 18px; right: 18px;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid #2f6bff; background: rgba(5, 10, 40, 0.8);
+    color: #e8eeff; font-size: 1.2rem; cursor: pointer;
+    box-shadow: 0 0 12px #2f6bff;
+  }
+</style>
+</head>
+<body>
+
+<!-- FOND : mets ta vidéo dans le dossier sous le nom fond.mp4 -->
+<video id="bg" src="fond.mp4" autoplay loop muted playsinline></video>
+<!-- Pour un gif à la place, supprime la ligne video au-dessus et décommente celle-ci : -->
+<!-- <img id="bg" src="fond.gif" alt=""> -->
+<div class="overlay"></div>
+
+<!-- MUSIQUE : mets ton fichier dans le dossier sous le nom musique.mp3 -->
+<audio id="music" src="musique.mp3" loop></audio>
+
+<div id="enter">click to enter...</div>
+
+<div class="card">
+  <img class="avatar" src="avatar.png" alt="studio_world">
+  <h1>studio_world</h1>
+  <p class="bio">STW link</p>
+
+  <a class="link" href="https://www.twitch.tv/studio_wordl" target="_blank" rel="noopener">Twitch</a>
+  <a class="link" href="https://www.tiktok.com/@studi0_world" target="_blank" rel="noopener">TikTok</a>
+  <a class="link" href="https://www.instagram.com/valentina_hazbin" target="_blank" rel="noopener">Instagram</a>
+  <a class="link" href="https://discord.gg/FRVWPtU2Dq" target="_blank" rel="noopener">Discord</a>
+  <a class="link" href="https://steamcommunity.com/profiles/76561199817093569/" target="_blank" rel="noopener">Steam</a>
+
+  <p class="tag">Xbox : ton gamertag ici</p>
+</div>
+
+<button id="mute" title="Couper ou remettre le son">🔊</button>
+
+<script>
+  var music = document.getElementById('music');
+  var enter = document.getElementById('enter');
+  var mute = document.getElementById('mute');
+
+  music.volume = 0.4;
+
+  enter.addEventListener('click', function () {
+    enter.classList.add('hide');
+    music.play();
+  });
+
+  mute.addEventListener('click', function () {
+    music.muted = !music.muted;
+    mute.textContent = music.muted ? '🔇' : '🔊';
+  });
+</script>
+
+</body>
+</html>
