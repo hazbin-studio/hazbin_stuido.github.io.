@@ -54,7 +54,18 @@
     object-fit: cover; margin-bottom: 14px;
     background: #0a1030;
   }
-  h1 { font-size: 1.7rem; text-shadow: 0 0 10px #2f6bff; }
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+  h1 {
+    font-family: 'Orbitron', 'Segoe UI', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00e5ff, #2f6bff, #b14dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 8px rgba(47, 107, 255, 0.8));
+  }
+  .heart { color: #2f9bff; font-size: 1.2rem; text-shadow: 0 0 10px #2f9bff; }
   .bio { color: #8fa6e8; margin: 6px 0 24px; }
   .link {
     display: block;
@@ -93,7 +104,7 @@
 
 <div class="card">
   <img class="avatar" src="avatar.png" alt="studio_world">
-  <h1>studio_world</h1>
+  <h1><span class="heart">♡</span> 《studio_world》 <span class="heart">♡</span></h1>
   <p class="bio">STW link</p>
 
   <a class="link" href="https://www.twitch.tv/studio_wordl" target="_blank" rel="noopener">Twitch</a>
